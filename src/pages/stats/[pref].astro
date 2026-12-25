@@ -85,8 +85,8 @@ const ld = sections.map((s) => ({ '@context': 'https://schema.org', '@type': 'Da
 )}
 
 {(com?.faq ?? []).length > 0 && (<><h2 id="faq">{p.name}の企業さまからよくあるご相談</h2>{com.faq.map((x) => <details class="fq"><summary>{x.q}</summary><p>{x.a}</p></details>)}</>)}
-<h2 id="contact">事前相談のご案内</h2>
-<p>{p.name}で、業務効率化・DXの導入を検討している企業さま向けに、事前のご相談・ご意見を受け付けています。現在は準備中のため、契約の締結や有償サービスの提供は行っていません。</p>
-<p><a class="btn" href="/contact/">事前相談・ご意見を送る ▷</a></p>
+<h2 id="contact">ご相談のご案内</h2>
+<p>{p.name}で、業務効率化・DXの導入を検討している企業さま向けに、ご相談・お問い合わせを受け付けています。内容をうかがったうえで、進め方をご提案します。</p>
+<p><a class="btn" href="/contact/">お問い合わせ・ご相談 ▷</a></p>
 </div></div>
 </HpLayout>
