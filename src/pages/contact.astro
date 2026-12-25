@@ -17,6 +17,7 @@ var sub='【お問い合わせ】'+v('co')+' '+v('nm'),b='会社名: '+v('co')+'
 btn.disabled=true;btn.textContent='送信中…';r.style.display='none';st.style.display='none';
 var d=new URLSearchParams();['co','nm','em','tl','ms','website'].forEach(function(n){d.append(n,v(n))});
 fetch(CF_EP,{method:'POST',mode:'no-cors',body:d}).then(function(){
+ if(!v('website')&&typeof gtag==='function')gtag('event','generate_lead');
  st.textContent='送信しました。ありがとうございます。内容を確認のうえ、ご連絡します。';st.style.display='block';f.reset();btn.disabled=false;btn.textContent='送信する ▷';st.scrollIntoView({behavior:'smooth',block:'center'});
 }).catch(function(){
  var q=encodeURIComponent(sub),bb=encodeURIComponent(b);
