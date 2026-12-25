@@ -1,0 +1,23 @@
+---
+import HpLayout from '../../layouts/HpLayout.astro';
+const title = "料金（税別）|A-Zent";
+const description = "A-Zentの料金一覧（税別）。相談・研修・単発対応プラン・月額パートナープランの料金をご案内します。";
+const crumbs = [{"name": "ホーム", "path": "/"}, {"name": "料金", "path": "/pricing/"}];
+---
+<HpLayout title={title} description={description} path="/pricing/" crumbs={crumbs}>
+<div class="pg old on" id="p-pricing"><div class="doc"><div class="crumb"><a href="/">ホーム</a> › 料金</div><h1>料金（税別）</h1>
+<h2>相談</h2>
+<table class="t pr-tbl"><tbody><tr><th>30分</th><td>無料</td></tr><tr><th>60分</th><td>10,000円</td></tr></tbody></table>
+<h2>研修</h2>
+<table class="t pr-tbl"><tbody><tr><th>1名10時間</th><td>120,000円</td></tr></tbody></table>
+<h2>単発対応プラン</h2>
+<table class="t pr-tbl"><tbody><tr><th>自動化ツール（簡易版）</th><td>30,000円〜</td></tr><tr><th>自動化ツール（拡張版）</th><td>100,000円〜</td></tr></tbody></table>
+<h2>月額パートナープラン</h2>
+<div class="tbl-wrap"><table class="t pr-tbl partner"><thead><tr><th>プラン</th><th>月額</th><th>6ヶ月</th><th>12ヶ月</th><th>24ヶ月</th></tr></thead><tbody>
+<tr><th data-label="プラン">DX顧問（月2時間の面談）</th><td data-label="月額">80,000円</td><td data-label="6ヶ月">480,000円</td><td data-label="12ヶ月">960,000円</td><td data-label="24ヶ月">1,920,000円</td></tr>
+<tr><th data-label="プラン">保守・メンテ</th><td data-label="月額">30,000円</td><td data-label="6ヶ月">180,000円</td><td data-label="12ヶ月">360,000円</td><td data-label="24ヶ月">720,000円</td></tr>
+</tbody></table></div>
+<p class="note">※必要に応じて、ツール開発・保守などの作業（契約期間の合計で目安30時間）を含みます。超える場合は別途お見積りします。</p>
+<p class="note">※対応時間の都合上、パートナープランは3社様までです。以降のお申込みはキャンセル待ちとなります。予めご了承ください。</p>
+</div></div>
+</HpLayout>
