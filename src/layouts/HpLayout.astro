@@ -2,12 +2,13 @@
 import '../styles/hp.css';
 import Header from '../components/hp/Header.astro';
 import Footer from '../components/hp/Footer.astro';
-const { title, description, path = '/', noindex = false, crumbs = [], ld = [], ogImage = null } = Astro.props;
+const { title, description, path = '/', noindex = false, robots = null, crumbs = [], ld = [], ogImage = null } = Astro.props;
 const base = 'https://a-zent.com';
 const url = base + path;
 const og = ogImage ? new URL(ogImage, Astro.url).href : base + '/og-image.png';
 const bc = crumbs.length ? { '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: base + c.path })) } : null;
 const all = [...ld, ...(bc ? [bc] : [])];
+const robotsContent = robots ?? (noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large');
 ---
 <!doctype html>
 <html lang="ja">
@@ -17,7 +18,7 @@ const all = [...ld, ...(bc ? [bc] : [])];
 <title>{title}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={url} />
-<meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large'} />
+<meta name="robots" content={robotsContent} />
 <meta property="og:type" content="website" />
 <meta property="og:site_name" content="A-Zent" />
 <meta property="og:locale" content="ja_JP" />
